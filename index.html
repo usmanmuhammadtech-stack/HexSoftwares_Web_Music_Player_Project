@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundWave — Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">UsmanDeveloper</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#player">Player</a></li>
+      <li><a href="#playlist">Playlist</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="nav-cta">Listen Now</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#player">Player</a>
+    <a href="#playlist">Playlist</a>
+    <a href="#about">About</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        New Experience
+      </div>
+      <h1 class="hero-title">
+        Feel Every<br/>
+        <span class="gradient-text">Beat.</span>
+      </h1>
+      <p class="hero-sub">A premium music player crafted for those who take their listening seriously. Pure sound. Zero distraction.</p>
+      <div class="hero-actions">
+        <a href="#player" class="btn-primary">Start Listening</a>
+        <a href="#playlist" class="btn-ghost">Browse Tracks</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">8</span><span class="stat-label">Tracks</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">HD</span><span class="stat-label">Audio</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Replay</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="vinyl-wrap">
+        <div class="vinyl" id="heroVinyl">
+          <div class="vinyl-inner">
+            <div class="vinyl-center-ring"></div>
+            <span class="vinyl-emoji" id="heroEmoji">🌙</span>
+          </div>
+        </div>
+        <div class="vinyl-shadow"></div>
+      </div>
+      <div class="floating-tags">
+        <div class="ftag ftag1">🎵 Now Playing</div>
+        <div class="ftag ftag2">🎧 HD Audio</div>
+        <div class="ftag ftag3">🔀 Shuffle</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYER -->
+  <section class="player-section" id="player">
+    <div class="section-header">
+      <span class="section-label">Player</span>
+      <h2 class="section-title">Now Playing</h2>
+    </div>
+    <div class="player-card">
+      <div class="player-art-side">
+        <div class="art-frame">
+          <div class="art-glow" id="artGlow"></div>
+          <div class="art-box" id="artBox">
+            <span class="art-emoji" id="artEmoji">🌙</span>
+            <div class="art-rings">
+              <div class="art-ring r1"></div>
+              <div class="art-ring r2"></div>
+              <div class="art-ring r3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="waveform" id="waveform"></div>
+      </div>
+      <div class="player-controls-side">
+        <div class="player-meta">
+          <div class="player-tag" id="playerTag">Track 1 of 8</div>
+          <h3 class="player-track-name" id="playerTitle">Midnight Drive</h3>
+          <p class="player-artist" id="playerArtist">Luna Coast</p>
+        </div>
+        <div class="progress-section">
+          <div class="progress-bar-wrap" id="progressWrap">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-thumb" id="progressThumb"></div>
+          </div>
+          <div class="progress-times">
+            <span id="curTime">0:00</span>
+            <span id="totTime">3:42</span>
+          </div>
+        </div>
+        <div class="controls-row">
+          <button class="ctrl shuffle-btn" id="shuffleBtn" title="Shuffle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            </svg>
+          </button>
+          <button class="ctrl prev-btn" id="prevBtn" title="Previous">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 20L9 12l10-8v16zM5 4h2v16H5z"/></svg>
+          </button>
+          <button class="ctrl play-btn" id="playBtn" title="Play/Pause">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="ctrl next-btn" id="nextBtn" title="Next">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l10 8-10 8V4zm14 0h2v16h-2z"/></svg>
+          </button>
+          <button class="ctrl repeat-btn" id="repeatBtn" title="Repeat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="volume-row">
+          <svg class="vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          </svg>
+          <div class="vol-track">
+            <div class="vol-fill" id="volFill" style="width:80%"></div>
+            <input type="range" id="volSlider" min="0" max="100" value="80" step="1" />
+          </div>
+          <svg class="vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="vol-label" id="volLabel">80%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYLIST -->
+  <section class="playlist-section" id="playlist">
+    <div class="section-header">
+      <span class="section-label">Library</span>
+      <h2 class="section-title">Full Playlist</h2>
+    </div>
+    <div class="playlist-grid" id="playlistGrid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <span class="section-label">About</span>
+      <h2 class="about-title">Built with passion<br/>for music lovers.</h2>
+      <p class="about-text">SoundWave is a HexSoftwares internship project — a fully functional web music player built using pure HTML5, CSS3, and vanilla JavaScript. No frameworks. No libraries. Just clean, powerful code.</p>
+      <div class="tech-pills">
+        <span class="pill">HTML5</span>
+        <span class="pill">CSS3</span>
+        <span class="pill">JavaScript ES6</span>
+        <span class="pill">CSS Animations</span>
+        <span class="pill">CSS Grid</span>
+        <span class="pill">Flexbox</span>
+      </div>
+      <div class="about-cards">
+        <div class="acard">
+          <div class="acard-icon">⚡</div>
+          <div class="acard-title">Zero Dependencies</div>
+          <div class="acard-text">Pure vanilla JS, no frameworks needed</div>
+        </div>
+        <div class="acard">
+          <div class="acard-icon">📱</div>
+          <div class="acard-title">Responsive</div>
+          <div class="acard-text">Works on all screen sizes</div>
+        </div>
+        <div class="acard">
+          <div class="acard-icon">🎨</div>
+          <div class="acard-title">Modern Design</div>
+          <div class="acard-text">Dark theme with smooth animations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon"></span>
+        <span class="logo-text">UsmanDevelopers</span>
+      </div>
+      <p class="footer-copy">UsmanDevelopers © 2025</p>
+      <div class="footer-links">
+        <a href="https://github.com/usmanmuhammadtech-stack">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammad-usman-5a0a4035b" target="_blank" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
